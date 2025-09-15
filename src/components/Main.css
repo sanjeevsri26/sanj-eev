@@ -505,26 +505,28 @@ body.dark-theme {
 }
 
 /* -------------------- */
-/* Responsive for 480px */
 @media (max-width: 480px) {
   .social-icons {
-    top: auto;          /* remove vertical centering */
-    bottom: 15px;       /* fix at bottom */
-    right: 15px;        /* little padding from right */
-    flex-direction: row; /* horizontal row */
-    transform: none;    /* remove translateY */
-    gap: 10px;
+    position: fixed;
+    top: 50%;
+    right: 15px; /* small margin from right edge for mobile */
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column; /* keep vertical or use row if needed */
+    gap: 15px;
+    z-index: 9999;
   }
 
   .social-icons a {
-    width: 35px;
-    height: 35px;
-    font-size: 16px;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
   }
 
   .social-icons a:hover {
-    transform: translateY(-4px) scale(1.1); /* hover moves up in row */
+    transform: translateY(-4px) scale(1.1);
   }
 }
+
 
 
