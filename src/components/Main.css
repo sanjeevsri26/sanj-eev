@@ -49,11 +49,22 @@ body.dark-theme {
     
 }
 
+
+/* Import Google Font in index.css (ya <head> me link add karo) */
+/* Example: Lobster font */
+
+
+
+
+
 @media (max-width: 480px) {
   .nav_bar {
     display: none;   /* navbar hide */
   }
 }
+
+
+
 
 
    /* sidebar */
@@ -82,9 +93,12 @@ body.dark-theme {
   }
 
   .brand {
-    font-size: 1.3rem;
-    font-weight: bold;
-  }
+  font-family: "Tagesschrift", sans-serif;
+  font-size: 1.8rem;
+  font-weight: normal; /* since Tagesschrift may only have one weight */
+  /* add other styles like gradient or text effects if needed */
+}
+
 
   .menu_btn {
     display: block;
@@ -149,7 +163,7 @@ body.dark-theme {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 80vh;
+    height: 90vh;
      
 }
 
@@ -209,21 +223,23 @@ body.dark-theme {
 
 /* ------------------- Responsive Design ------------------- */
 @media (max-width: 480px) {
-  .home {
-    margin-top: 100px;
-    flex-direction: column;   /* vertical kar diya */
-    height: auto;             /* height flexible */
-    padding: 20px;
-    text-align: center;
-    gap: 25px;   /* items ke beech extra gap */
-  }
+ .home {
+  margin-top: 120px;
+  flex-direction: column;   /* vertical kar diya */
+  height: auto;             /* height flexible */
+  padding: 20px;
+  text-align: center;
+  gap: 25px;   /* items ke beech extra gap */
+}
 
-  .home-lefts {
-    width: 100%;              
-    margin-bottom: 35px;   /* aur zyada gap */
-  }
+.home-lefts {
+  width: 100%;              
+  margin-bottom: 50px;   /* aur zyada gap */
+}
+
 
   .image img {
+    margin-top: 40px;
     height: 180px;            
     width: 180px;
     border-width: 3px;        
@@ -235,8 +251,10 @@ body.dark-theme {
 
 /* ------------------experince section--------------------- */
 .ex {
-  max-width: 1350px; /* 900px se badha ke 1200px kiya */
+  margin-top: 100px;
+  max-width: 1350px;   /* desktop ke liye */
   margin: auto;
+  padding: 10px;
 }
 
 .ex-items {
@@ -244,13 +262,30 @@ body.dark-theme {
   justify-content: space-between;
   align-items: center;
   background-color: var(--bg-color);
-  margin: 10px;
+  margin: 10px 0;
   padding: 20px;
-  width: 100%; /* 800px fix remove kiya */
+  width: 100%;
   border-radius: 10px;
   border: 1px solid yellow;
   box-shadow: var(--box-shadow);
+  gap: 20px; /* space between inner items */
 }
+
+/* ✅ Mobile Responsive */
+@media (max-width: 480px) {
+  .ex {
+    margin-top: 80px;       /* kam gap top pe */
+    padding: 5px;
+  }
+
+  .ex-items {
+    flex-direction: column; /* row → column */
+    text-align: center;     /* center align for better look */
+    padding: 25px;
+    gap: 15px;              /* spacing between stacked items */
+  }
+}
+
 
 
 
@@ -406,29 +441,90 @@ body.dark-theme {
 
 
 
-/* Contact */
+/* scroll to top  */
+.scroll-to-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #16497d;
+  color: white;
+  border: none;
+  border-radius: 50%;   /* perfect circle banane ke liye */
+  width: 50px;          /* equal width */
+  height: 50px;         /* equal height */
+  display: flex;        /* center align icon */
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+  transition: all 0.3s ease-in-out;
+  z-index: 999;
+}
 
-.contact-icon {
-  height: 30vh;
+.scroll-to-top:hover {
+  transform: scale(1.1);
+  background-color: #0c467f;
+}
+
+
+
+
+/* Social Icons */
+.social-icons {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 9999; /* high z-index */
+  margin-right: 15px;
+}
+
+.social-icons a {
+  background-color: #16497d;
+  color: white;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+  text-decoration: none;
+  font-size: 18px;
 }
 
-.contact-icon .items {
-  background-color: black;
-  margin: 10px;
-  height: 70px;
-  width: 70px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 100%;
-  border: 2px solid yellow;
+/* hover effect */
+.social-icons a:hover {
+  transform: translateX(-8px) scale(1.1);
+  background-color: #0c467f;
+}
+
+/* -------------------- */
+/* Responsive for 480px */
+@media (max-width: 480px) {
+  .social-icons {
+    top: auto;          /* remove vertical centering */
+    bottom: 15px;       /* fix at bottom */
+    right: 15px;        /* little padding from right */
+    flex-direction: row; /* horizontal row */
+    transform: none;    /* remove translateY */
+    gap: 10px;
+  }
+
+  .social-icons a {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+  }
+
+  .social-icons a:hover {
+    transform: translateY(-4px) scale(1.1); /* hover moves up in row */
+  }
 }
 
 
-
-.contact-icon .items .icons {
-  font-size: 2rem;
-}

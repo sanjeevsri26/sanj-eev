@@ -3,6 +3,8 @@ import pdf from "../pdf/SANJEEV KUMAR SRIVASTWA (2).pdf";
 import image from "../components/Images/banner/sasa.jpg";
 import Typed from "typed.js";
 
+
+
 const Home = () => {
   const typedRef = useRef(null);
 

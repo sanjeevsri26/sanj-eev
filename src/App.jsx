@@ -1,16 +1,20 @@
-
+import "@fontsource/tagesschrift";
 import  './components/Main.css';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
-import Contact from './components/Contact';
 import Aos from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from 'react';
 import Sidebar from './components/Sidebar';
 import Certificates from './components/Certificate';
+import Footer from './components/Footer';
+ // defaults to weight 400
+import ScrollToTop from './components/ScrollToTop';
+import SocialIcons from "./components/SocialIcons";
+
 
 function App() {
    useEffect(() =>{
@@ -28,7 +32,11 @@ function App() {
       <Skills />
       <Projects />
       <Certificates />
-      <Contact />
+      <ScrollToTop />
+      <SocialIcons />
+      <Footer />
+
+
 
    
     </>

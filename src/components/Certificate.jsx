@@ -37,7 +37,7 @@ const Certificate = () => {
     {/* Certificate 2 */}
     <div
       className="certificate-card"
-      data-aos="flip-left"
+      data-aos="zoom-out-right"
       data-aos-duration="1000"
     >
       <img src={images7} alt="Certificate 2" />
@@ -48,7 +48,7 @@ const Certificate = () => {
     {/* Certificate 3 */}
     <div
       className="certificate-card"
-      data-aos="zoom-out-right"
+      data-aos="zoom-out-left"
       data-aos-duration="1000"
     >
       <img src={images8} alt="Certificate 3" />
