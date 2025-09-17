@@ -14,6 +14,9 @@ import Footer from './components/Footer';
  // defaults to weight 400
 import ScrollToTop from './components/ScrollToTop';
 import SocialIcons from "./components/SocialIcons";
+import Services from "./components/Services";
+
+
 
 
 function App() {
@@ -32,9 +35,12 @@ function App() {
       <Skills />
       <Projects />
       <Certificates />
+      <Services />
       <ScrollToTop />
       <SocialIcons />
+
       <Footer />
+
 
 
 
